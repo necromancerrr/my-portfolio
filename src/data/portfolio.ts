@@ -6,6 +6,7 @@ export type Accent = 'sky' | 'sun' | 'teal';
 export interface ProjectLink {
   label: string;
   href: string;
+  note?: string;
   /** Optional icon from /public/icons */
   icon?: string;
 }
@@ -26,7 +27,7 @@ export interface FeaturedProject {
   links: ProjectLink[];
   /** Media, in order of preference: a demo video, a screenshot, or a code sample */
   video?: { webm: string; mp4: string; poster: string; width: number; height: number; label: string };
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: { src: string; alt: string; width: number; height: number; contain?: boolean };
   code?: string[];
 }
 
@@ -88,6 +89,35 @@ export const featuredProjects: FeaturedProject[] = [
       { label: 'loopins.app', href: 'https://www.loopins.app' },
     ],
     image: { src: '/work/loopin.png', alt: 'LoopIn landing page', width: 1440, height: 900 },
+  },
+  {
+    id: 'wee-sports',
+    name: 'Wee Sports',
+    tagline: 'Play tennis and bowling on a shared screen using your phone as a motion controller.',
+    description:
+      'Open the game on a laptop or TV, scan the room QR code with your phone, and use it to play. Built with my UW CSE 403 team. I helped design communication between the phone, room server, and TV; built the initial homepage, room server, and join flow; and helped connect the lobby to both games over Socket.IO. I also worked on more responsive swings by preventing inputs from piling up when the connection slowed down.',
+    role: 'Software Engineer · UW CSE 403 Team Project',
+    date: 'Autumn 2026',
+    stack: ['TypeScript', 'React', 'Node.js', 'Socket.IO'],
+    accent: 'teal',
+    host: 'wee-sports-production-98d22e12.up.railway.app',
+    badge: 'DEMO',
+    links: [
+      {
+        label: 'Play the live demo',
+        href: 'https://wee-sports-production-98d22e12.up.railway.app/',
+        note: 'For the full experience, open on a laptop or TV and use your phone as the controller.',
+      },
+      { label: 'View on GitHub', href: 'https://github.com/juvs227/wee-sports', icon: 'github' },
+    ],
+    // Verified team screenshot: juvs227/wee-sports, manuals/user_manual_pictures/3_lobby.png.
+    image: {
+      src: '/work/wee-sports-lobby.png',
+      alt: 'Wee Sports tennis lobby with a room QR code and a player ready to start from their phone.',
+      width: 928,
+      height: 468,
+      contain: true,
+    },
   },
   {
     id: 'google-demo',

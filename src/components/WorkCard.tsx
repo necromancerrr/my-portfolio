@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Fragment } from 'react';
 import type { FeaturedProject } from '@/data/portfolio';
 import DemoVideo from './DemoVideo';
 import Icon from './Icon';
@@ -52,7 +53,7 @@ export default function WorkCard({ project, index }: { project: FeaturedProject;
                 {project.video ? (
                     <DemoVideo video={project.video} />
                 ) : project.image ? (
-                    <div className={styles.shot}>
+                    <div className={`${styles.shot} ${project.image.contain ? styles.contain : ''}`}>
                         <Image
                             src={project.image.src}
                             alt={project.image.alt}
@@ -94,16 +95,23 @@ export default function WorkCard({ project, index }: { project: FeaturedProject;
                     {project.links.length > 0 && (
                         <div className={styles.links}>
                             {project.links.map((link, i) => (
-                                <a
-                                    key={link.href}
-                                    href={link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`nb-btn nb-btn--sm ${i === 0 ? 'nb-btn--sky' : ''}`}
-                                >
-                                    {link.icon && <Icon name={link.icon} size={16} />}
-                                    {link.label} <span aria-hidden="true">↗</span>
-                                </a>
+                                <Fragment key={link.href}>
+                                    <a
+                                        href={link.href}
+                                        aria-describedby={link.note ? `project-${index}-link-${i}-note` : undefined}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`nb-btn nb-btn--sm ${i === 0 ? 'nb-btn--sky' : ''}`}
+                                    >
+                                        {link.icon && <Icon name={link.icon} size={16} />}
+                                        {link.label} <span aria-hidden="true">↗</span>
+                                    </a>
+                                    {link.note && (
+                                        <p id={`project-${index}-link-${i}-note`} className={styles.linkNote}>
+                                            {link.note}
+                                        </p>
+                                    )}
+                                </Fragment>
                             ))}
                         </div>
                     )}
