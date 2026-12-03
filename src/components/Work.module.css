@@ -78,6 +78,17 @@
   transform: scale(1.03);
 }
 
+.contain {
+  display: flex;
+  align-items: center;
+  background: var(--code-bg);
+}
+
+.contain img {
+  height: auto;
+  object-fit: contain;
+}
+
 /* Code sample (for projects without a screenshot) */
 .code {
   flex: 1;
@@ -291,6 +302,12 @@
   gap: 12px;
   margin-top: auto;
   padding-top: 10px;
+}
+
+.linkNote {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 /* More projects */
