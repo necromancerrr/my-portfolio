@@ -89,6 +89,10 @@
   object-fit: contain;
 }
 
+.card:hover .contain img {
+  transform: none;
+}
+
 /* Code sample (for projects without a screenshot) */
 .code {
   flex: 1;
@@ -420,6 +424,10 @@
   .shot,
   .video {
     aspect-ratio: 16 / 10;
+  }
+
+  .contain {
+    aspect-ratio: auto;
   }
 
   .body {

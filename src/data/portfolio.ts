@@ -113,12 +113,12 @@ export const featuredProjects: FeaturedProject[] = [
       },
       { label: 'View on GitHub', href: 'https://github.com/juvs227/wee-sports', icon: 'github' },
     ],
-    // Verified team screenshot: juvs227/wee-sports, manuals/user_manual_pictures/3_lobby.png.
+    // Homepage screenshot supplied by Yit.
     image: {
-      src: '/work/wee-sports-lobby.png',
-      alt: 'Wee Sports tennis lobby with a room QR code and a player ready to start from their phone.',
-      width: 928,
-      height: 468,
+      src: '/work/wee-sports-home.png',
+      alt: 'Wee Sports homepage with phone room-code entry and tennis and bowling game cards.',
+      width: 1498,
+      height: 1696,
       contain: true,
     },
   },
