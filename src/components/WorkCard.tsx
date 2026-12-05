@@ -82,7 +82,12 @@ export default function WorkCard({ project, index }: { project: FeaturedProject;
                     <p className={`mono ${styles.meta}`}>
                         {project.role} <span aria-hidden="true">·</span> {project.date}
                     </p>
-                    <h3 className={styles.name}>{project.name}</h3>
+                    <h3 className={styles.name}>
+                        {project.logo && (
+                            <Image src={project.logo} alt="" width={32} height={32} className={styles.logo} />
+                        )}
+                        {project.name}
+                    </h3>
                     <p className={styles.tagline}>{project.tagline}</p>
                 </div>
                 <div className={styles.detail}>

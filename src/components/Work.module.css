@@ -89,6 +89,10 @@
   object-fit: contain;
 }
 
+.card:hover .contain img {
+  transform: none;
+}
+
 /* Code sample (for projects without a screenshot) */
 .code {
   flex: 1;
@@ -278,6 +282,14 @@
   overflow-wrap: anywhere;
 }
 
+.logo {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: -0.12em;
+}
+
 .tagline {
   font-size: 19px;
   font-weight: 500;
@@ -412,6 +424,10 @@
   .shot,
   .video {
     aspect-ratio: 16 / 10;
+  }
+
+  .contain {
+    aspect-ratio: auto;
   }
 
   .body {

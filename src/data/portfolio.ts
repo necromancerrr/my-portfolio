@@ -13,6 +13,8 @@ export interface ProjectLink {
 
 export interface FeaturedProject {
   name: string;
+  /** Optional project mark, displayed beside the title. */
+  logo?: string;
   tagline: string;
   description: string;
   role: string;
@@ -93,9 +95,10 @@ export const featuredProjects: FeaturedProject[] = [
   {
     id: 'wee-sports',
     name: 'Wee Sports',
-    tagline: 'Play tennis and bowling on a shared screen using your phone as a motion controller.',
+    logo: '/work/wee-sports-logo.svg',
+    tagline: 'Multiplayer tennis and bowling, powered by your phone.',
     description:
-      'Open the game on a laptop or TV, scan the room QR code with your phone, and use it to play. Built with my UW CSE 403 team. I helped design communication between the phone, room server, and TV; built the initial homepage, room server, and join flow; and helped connect the lobby to both games over Socket.IO. I also worked on more responsive swings by preventing inputs from piling up when the connection slowed down.',
+      'Co-developed with my UW CSE 403 team, Wee Sports connects phone motion controllers to a shared screen through QR-code joining. Built the initial homepage, room server, and join flow, and contributed to the phone–server–TV architecture and Socket.IO integration between the lobby and both games. Refined input handling to prevent motion events from piling up during connection slowdowns.',
     role: 'Software Engineer · UW CSE 403 Team Project',
     date: 'Autumn 2026',
     stack: ['TypeScript', 'React', 'Node.js', 'Socket.IO'],
@@ -110,12 +113,12 @@ export const featuredProjects: FeaturedProject[] = [
       },
       { label: 'View on GitHub', href: 'https://github.com/juvs227/wee-sports', icon: 'github' },
     ],
-    // Verified team screenshot: juvs227/wee-sports, manuals/user_manual_pictures/3_lobby.png.
+    // Homepage screenshot supplied by Yit.
     image: {
-      src: '/work/wee-sports-lobby.png',
-      alt: 'Wee Sports tennis lobby with a room QR code and a player ready to start from their phone.',
-      width: 928,
-      height: 468,
+      src: '/work/wee-sports-home.png',
+      alt: 'Wee Sports homepage with phone room-code entry and tennis and bowling game cards.',
+      width: 1498,
+      height: 1696,
       contain: true,
     },
   },
