@@ -278,6 +278,14 @@
   overflow-wrap: anywhere;
 }
 
+.logo {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: -0.12em;
+}
+
 .tagline {
   font-size: 19px;
   font-weight: 500;
