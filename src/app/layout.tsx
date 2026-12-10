@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Space_Grotesk, Space_Mono } from 'next/font/google';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import Providers from '@/components/Providers';
 import { site } from '@/lib/site';
 import './globals.css';
@@ -76,6 +77,7 @@ export default function RootLayout({
         <div id="top" />
         <a href="#main" className="skip-link">Skip to content</a>
         <Providers>{children}</Providers>
+        <SpeedInsights />
       </body>
     </html>
   );
