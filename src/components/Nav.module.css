@@ -27,17 +27,14 @@
 }
 
 .brandMark {
-  width: 14px;
-  height: 14px;
-  background: var(--sky);
-  border: 2px solid var(--line);
-  border-radius: 3px;
-  transform: rotate(45deg);
+  width: 28px;
+  height: 28px;
+  background: url(../app/icon.svg) center / contain no-repeat;
   transition: transform 0.3s var(--ease);
 }
 
 .brand:hover .brandMark {
-  transform: rotate(225deg);
+  transform: translateY(-2px) rotate(-8deg);
 }
 
 .links {
@@ -255,4 +252,10 @@
   .bar {
     padding-left: 14px;
   }
+}
+
+@media (max-width: 365px) {
+  .bar { gap: 8px; padding-left: 9px; }
+  .brand { gap: 6px; font-size: 14px; }
+  .brandMark { width: 22px; height: 22px; }
 }

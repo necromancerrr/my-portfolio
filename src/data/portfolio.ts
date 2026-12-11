@@ -333,6 +333,7 @@ export const skills: SkillGroup[] = [
 
 export const marqueeItems = [
   'LoopIn',
+  'Wee Sports',
   'openroles.ai',
   'Google SWE Intern',
   'stdlib',

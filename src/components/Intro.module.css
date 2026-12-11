@@ -97,24 +97,14 @@
   margin-top: 4px;
 }
 
-.star {
-  position: absolute;
-  right: max(24px, calc((100vw - var(--container)) / 2 + 24px));
-  top: 50%;
-  width: clamp(120px, 15vw, 190px);
-  margin-top: -80px;
-  animation: spin 28s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.title:focus {
+  outline: none;
 }
 
 @media (max-width: 900px) {
-  .star {
-    display: none;
+  .intro {
+    flex-direction: column;
+    justify-content: center;
   }
 }
 
@@ -122,10 +112,52 @@
   .intro {
     min-height: auto;
     margin-top: -88px;
-    padding: 148px 0 72px;
+    padding: 136px 0 52px;
   }
 
   .inner {
     gap: 22px;
   }
+}
+
+@media (max-width: 430px) {
+  .title {
+    font-size: clamp(28px, 8.85vw, 36px);
+  }
+
+  .meta {
+    flex-direction: column;
+    font-size: min(3.8vw, 14px);
+  }
+
+  .sep {
+    display: none;
+  }
+
+  .ctas {
+    gap: 12px;
+  }
+
+  .ctas a {
+    padding-inline: clamp(10px, 4vw, 18px);
+    font-size: clamp(14px, 4vw, 16px);
+  }
+}
+
+/* Let the original type and buttons arrive as the screen opens. */
+:global(html[data-intro]) .wave {
+  animation-play-state: paused;
+}
+
+.intro:has(dialog[data-launch]) .inner > div {
+  animation: arrive .42s var(--ease) .61s backwards;
+}
+
+.intro:has(dialog[data-launch]) .inner > div:nth-child(2) { animation-delay: .67s; }
+.intro:has(dialog[data-launch]) .inner > div:nth-child(3) { animation-delay: .73s; }
+.intro:has(dialog[data-launch]) .inner > div:nth-child(4) { animation-delay: .79s; }
+
+@keyframes arrive {
+  from { translate: 0 24px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
 }

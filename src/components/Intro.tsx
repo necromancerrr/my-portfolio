@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import Reveal from './Reveal';
-import Star from './Star';
+import Landing from './landing/Landing';
 import styles from './Intro.module.css';
 
-// Minimal opener: a friendly hello, then straight into the work.
 export default function Intro() {
     return (
         <section className={styles.intro} aria-labelledby="intro-title">
@@ -14,7 +13,7 @@ export default function Intro() {
                 </Reveal>
 
                 <Reveal onMount delay={0.15}>
-                    <h1 id="intro-title" className={styles.title}>
+                    <h1 id="intro-title" tabIndex={-1} className={styles.title}>
                         Hey, I’m Yitbarek <span className={styles.wave} aria-hidden="true">👋</span>
                         <br />
                         I like <span className={styles.boxed}>building</span> things people actually use.
@@ -41,7 +40,7 @@ export default function Intro() {
                 </Reveal>
             </div>
 
-            <Star className={styles.star} />
+            <Landing />
         </section>
     );
 }
