@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
 import styles from './Landing.module.css';
 
 const rows = [
@@ -8,34 +8,32 @@ const rows = [
   ['Tab', ...'QWERTYUIOP[]', '\\'],
   ['Caps', ..."ASDFGHJKL;'", 'Enter'],
   ['Shift', ...'ZXCVBNM,./', 'Shift', '↑'],
-  ['Ctrl', 'Fn', 'Alt', 'Space', 'Alt', 'Ctrl', '←', '↓', '→'],
+  ['Help', 'Home', 'End', 'Space', 'Del', 'Clear', '←', '↓', '→'],
 ];
 
 const labels: Record<string, string> = {
-  Backspace: '←', Space: '', Enter: '↵', Shift: '⇧', Caps: '⇪', Tab: '⇥',
+  Backspace: '⌫', Space: '', Enter: '↵', Shift: '⇧', Caps: '⇪', Tab: '⇥',
 };
 
 const keys: Record<string, string> = {
   Escape: 'Esc', ' ': 'Space', ArrowLeft: '←', ArrowDown: '↓', ArrowRight: '→', ArrowUp: '↑',
-  CapsLock: 'Caps', Control: 'Ctrl',
+  CapsLock: 'Caps', Delete: 'Del',
 };
 
-type Props = {
-  onEnter: () => void;
-  onPress: () => void;
-  onSkip: () => void;
-};
+const symbols = '1234567890-=[]\\;\',./';
+const shifted = '!@#$%^&*()_+{}|:"<>?';
 
 // Both real keystrokes and the typing animation use the same keycaps.
 export function pressKey(dialog: HTMLDialogElement, value: string) {
-  const label = keys[value] ?? (value.length === 1 ? value.toUpperCase() : value);
+  const plain = shifted.includes(value) ? symbols[shifted.indexOf(value)] : value;
+  const label = keys[plain] ?? (plain.length === 1 ? plain.toUpperCase() : plain);
   const key = dialog.querySelector<HTMLElement>(`[data-key="${CSS.escape(label)}"]`);
   if (!key) return false;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     key.animate(
       [
-        { transform: 'translateY(25%)', background: 'var(--sun)' },
-        { transform: 'translateY(0)' },
+        { background: 'var(--sun)', boxShadow: 'inset 0 .4cqw #b87416' },
+        {},
       ],
       { duration: 185, easing: 'steps(3)' },
     );
@@ -43,36 +41,39 @@ export function pressKey(dialog: HTMLDialogElement, value: string) {
   return true;
 }
 
-// The keycaps are an illustration. Enter duplicates the main Explore action.
-export default function Keyboard({ onEnter, onPress, onSkip }: Props) {
-  const board = useRef<HTMLDivElement>(null);
+export default function Keyboard({ onKey }: { onKey: (key: string) => void }) {
+  const [shift, setShift] = useState(false);
+  const [caps, setCaps] = useState(false);
 
-  useEffect(() => {
-    const el = board.current!;
-    const dialog = el.closest('dialog')!;
-    const press = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
-      if (pressKey(dialog, event.key) && event.key !== 'Enter') onPress();
-    };
-
-    dialog.addEventListener('keydown', press);
-    return () => dialog.removeEventListener('keydown', press);
-  }, [onPress]);
+  function press(key: string) {
+    if (key === 'Shift') setShift(!shift);
+    else if (key === 'Caps') setCaps(!caps);
+    else {
+      if (/^[A-Z]$/.test(key) && shift === caps) key = key.toLowerCase();
+      if (shift && symbols.includes(key)) key = shifted[symbols.indexOf(key)];
+      setShift(false);
+    }
+    onKey(key);
+  }
 
   return (
-    <div ref={board} className={styles.keyboard} aria-hidden="true">
+    <div className={styles.keyboard} role="group" aria-label="On-screen keyboard">
       {rows.map((row, i) => (
         <div className={styles.row} key={i}>
           {row.map((key, j) => (
-            <span
+            <button
               key={j}
               className={styles.key}
               data-key={key}
-              onPointerDown={key === 'Enter' ? undefined : onPress}
-              onClick={key === 'Enter' ? onEnter : key === 'Esc' ? onSkip : undefined}
+              type="button"
+              tabIndex={-1}
+              aria-label={key}
+              aria-pressed={key === 'Shift' ? shift : key === 'Caps' ? caps : undefined}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => press(key)}
             >
-              {labels[key] ?? key}
-            </span>
+              {shift && symbols.includes(key) ? shifted[symbols.indexOf(key)] : labels[key] ?? key}
+            </button>
           ))}
         </div>
       ))}

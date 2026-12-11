@@ -6,6 +6,32 @@
   margin-bottom: 48px;
 }
 
+.kicker {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.kicker::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  height: 3px;
+  background: repeating-linear-gradient(to right, var(--muted) 0 3px, transparent 3px 9px);
+  opacity: .35;
+}
+
+/* Same four enamel swatches as the monitor bezel. */
+.kicker::after {
+  content: '';
+  order: 2;
+  width: 48px;
+  height: 12px;
+  border: 2px solid var(--line);
+  background: linear-gradient(to right, #ff8051 25%, #ffcb45 25% 50%, #72d1c5 50% 75%, #5396c8 75%);
+}
+
 .title {
   font-size: clamp(32px, 4.4vw, 48px);
   letter-spacing: -0.03em;

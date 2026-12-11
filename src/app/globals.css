@@ -119,7 +119,8 @@ button {
 }
 
 section[id] {
-  scroll-margin-top: 104px;
+  /* The section padding already leaves room for most of the sticky nav. */
+  scroll-margin-top: 32px;
 }
 
 .container {
