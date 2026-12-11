@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import Reveal from './Reveal';
-import Star from './Star';
+import Landing from './landing/Landing';
+import TypedName from './landing/TypedName';
 import styles from './Intro.module.css';
 
-// Minimal opener: a friendly hello, then straight into the work.
 export default function Intro() {
     return (
         <section className={styles.intro} aria-labelledby="intro-title">
@@ -14,8 +14,8 @@ export default function Intro() {
                 </Reveal>
 
                 <Reveal onMount delay={0.15}>
-                    <h1 id="intro-title" className={styles.title}>
-                        Hey, I’m Yitbarek <span className={styles.wave} aria-hidden="true">👋</span>
+                    <h1 id="intro-title" tabIndex={-1} className={styles.title}>
+                        Hey, I’m <TypedName name={site.name.split(' ')[0]} /> <span className={styles.wave} aria-hidden="true">👋</span>
                         <br />
                         I like <span className={styles.boxed}>building</span> things people actually use.
                     </h1>
@@ -32,7 +32,10 @@ export default function Intro() {
                 <Reveal onMount delay={0.38}>
                     <div className={styles.ctas}>
                         <a href="#work" className="nb-btn nb-btn--sky">
-                            See my work <span aria-hidden="true">↓</span>
+                            See my work
+                            <svg aria-hidden="true" className={styles.arrow} viewBox="0 0 14 16" fill="currentColor">
+                                <path d="M5 0h4v11h1V9h2V7h2v3h-2v2h-2v2H8v2H6v-2H4v-2H2v-2H0V7h2v2h2v2h1Z" />
+                            </svg>
                         </a>
                         <Link href="/resume" className="nb-btn">
                             Resume <span aria-hidden="true">↗</span>
@@ -41,7 +44,7 @@ export default function Intro() {
                 </Reveal>
             </div>
 
-            <Star className={styles.star} />
+            <Landing />
         </section>
     );
 }

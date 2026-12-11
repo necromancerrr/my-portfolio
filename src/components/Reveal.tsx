@@ -26,6 +26,7 @@ export default function Reveal({ children, className, style, delay = 0, stamp = 
 
     return (
         <motion.div
+            data-reveal=""
             className={className}
             style={style}
             initial={hidden}

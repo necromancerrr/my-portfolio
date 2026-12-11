@@ -27,10 +27,9 @@ export interface FeaturedProject {
   /** Anchor so other sections can link to this card */
   id?: string;
   links: ProjectLink[];
-  /** Media, in order of preference: a demo video, a screenshot, or a code sample */
+  /** A demo video takes precedence over a screenshot. */
   video?: { webm: string; mp4: string; poster: string; width: number; height: number; label: string };
   image?: { src: string; alt: string; width: number; height: number; contain?: boolean };
-  code?: string[];
 }
 
 export interface MoreProject {
@@ -130,7 +129,7 @@ export const featuredProjects: FeaturedProject[] = [
       'Built at Google during the Break Through Tech Sprinternship. I built the frontend: a two-level D3 treemap of 204 majors, sized by graduate count and colored by AI-exposure score, with search and click-through to a grounded Gemini advisor. Exposure scores are precomputed into a static JSON bundle so the map renders without a backend round-trip, and our team took the advisor’s time-to-first-token from 8.2s to 1.0s.',
     role: 'SWE Intern · Google × Break Through Tech',
     date: 'Jul – Aug 2026',
-    stack: ['React', 'TypeScript', 'D3', 'Vite', 'Gemini', 'Cloud Run'],
+    stack: ['React', 'TypeScript', 'D3', 'Python', 'Vite', 'Gemini', 'Cloud Run'],
     accent: 'sun',
     host: 'beyond-the-degree · demo',
     badge: 'DEMO',
@@ -157,32 +156,6 @@ export const featuredProjects: FeaturedProject[] = [
     badge: 'LIVE',
     links: [{ label: 'Visit openroles.ai', href: 'https://openroles-ai.vercel.app' }],
     image: { src: '/work/openroles.png', alt: 'openroles.ai job board', width: 1440, height: 900 },
-  },
-  {
-    name: '@stdlib/symbol/to-string-tag',
-    tagline: 'A new package for stdlib, the standard library for JavaScript.',
-    description:
-      'Authored and submitted a new package to stdlib for CodePath’s AI 301 open-source capstone: 11 files across implementation, tests, TypeScript declarations and docs. Resolved an ESLint Node-compatibility constraint by following existing codebase patterns instead of suppressing the rule.',
-    role: 'Open-source contributor · CodePath AI 301',
-    date: 'Jun – Aug 2026',
-    stack: ['JavaScript', 'TypeScript', 'Node.js', 'Open source'],
-    accent: 'sky',
-    host: 'github.com/stdlib-js',
-    links: [
-      {
-        label: 'View on GitHub',
-        href: 'https://github.com/necromancerrr/ai301-open-source-contribution',
-      },
-    ],
-    code: [
-      "var ToStringTagSymbol = require( '@stdlib/symbol/to-string-tag' );",
-      '',
-      'var obj = {};',
-      "obj[ ToStringTagSymbol ] = 'Beep';",
-      '',
-      'Object.prototype.toString.call( obj );',
-      "// returns '[object Beep]'",
-    ],
   },
 ];
 
@@ -221,7 +194,7 @@ export const experience: Role[] = [
       'Cut load time by precomputing exposure scores into a static JSON bundle, so the treemap renders without a backend round-trip. Part of the 4-person team that took the advisor’s time-to-first-token from 8.2s to 1.0s.',
       'Deployed on Google Cloud Run with Cloud Build CI and read-only BigQuery, with API-key auth, rate limiting and a per-query cost ceiling on the public endpoint.',
     ],
-    stack: ['React', 'TypeScript', 'D3', 'Vite', 'Cloud Run', 'BigQuery'],
+    stack: ['React', 'TypeScript', 'D3', 'Python', 'Vite', 'Cloud Run', 'BigQuery'],
   },
   {
     company: 'UW Blockchain Society',
@@ -333,11 +306,15 @@ export const skills: SkillGroup[] = [
 
 export const marqueeItems = [
   'LoopIn',
+  'Wee Sports',
   'openroles.ai',
   'Google SWE Intern',
-  'stdlib',
   'UW CS ’27',
   'React',
   'TypeScript',
+  'Python',
+  'Java',
+  'SQL',
+  'C',
   'Seattle, WA',
 ];

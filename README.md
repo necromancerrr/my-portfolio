@@ -16,12 +16,18 @@ Minimal neo-brutalism: thick navy borders, hard zero-blur shadows, flat fills, a
 | `--sun` | `#FFB703` | stickers and highlights |
 | `--tang` | `#FB8500` | small accents, focus ring |
 
+## Landing page
+
+On a first visit to `/`, the computer types the name while the matching keys light up. Hover over the name or tap it to replay the typing on either screen. Click Explore or press Enter to zoom in. Escape skips the animation. The introduction stays dismissed in the same tab until you select Replay intro. Section links and the résumé bypass it.
+
+The Seattle scene uses local SVGs in `public/landing/`. The monitor, keycaps, sound switch and transition live in `src/components/landing/`. Sound starts off. The theme switch uses the same setting as the main navigation, and reduced motion skips the zoom.
+
 ## Tech stack
 
 - [Next.js](https://nextjs.org) (App Router) + React 19 + TypeScript
 - [Framer Motion](https://motion.dev) for entrance, count-up and nav animations (respects `prefers-reduced-motion`)
 - Plain CSS: design tokens and utilities in `globals.css`, CSS Modules per component
-- Self-hosted fonts via `next/font` (Space Grotesk, Space Mono)
+- Self-hosted fonts via `next/font` (Space Grotesk, Space Mono and Jersey 10 for the CRT title)
 - Monochrome icons from [Simple Icons](https://simpleicons.org) (CC0)
 
 ## Development

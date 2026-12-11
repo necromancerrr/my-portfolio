@@ -473,3 +473,16 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+html[data-intro] {
+  overflow: hidden;
+}
+
+/* Keep the server-rendered portfolio readable without client-side animation. */
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    --stamp: 1 !important;
+  }
+}

@@ -1,0 +1,55 @@
+.name {
+  display: inline-block;
+  white-space: pre;
+  cursor: default;
+}
+
+/* The hit area must survive replacing the animated letters during a replay. */
+.name > span {
+  pointer-events: none;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The same sequence runs on dialog open, replay, or a pointer crossing the name. */
+  dialog[open] .letter,
+  .repeat .letter {
+    --pace: 78ms;
+    --delay: calc(var(--start, 360ms) + var(--index) * var(--pace));
+    animation: type 1ms steps(1) var(--delay) backwards;
+  }
+
+  .repeat {
+    --start: 0ms;
+  }
+
+  dialog[open] .letter::after,
+  .repeat .letter::after {
+    content: '';
+    position: absolute;
+    left: calc(100% + .04em);
+    bottom: 17%;
+    width: .3em;
+    height: .09em;
+    background: var(--sun);
+    animation: cursor var(--pace) steps(1) var(--delay) both;
+  }
+
+  dialog[open] .letter:last-child::after {
+    animation: cursor 1.12s steps(1) var(--delay) infinite;
+  }
+
+  @keyframes type {
+    from { visibility: hidden; }
+    to { visibility: visible; }
+  }
+
+  @keyframes cursor {
+    0%, 56% { opacity: 1; }
+    57%, 100% { opacity: 0; }
+  }
+}

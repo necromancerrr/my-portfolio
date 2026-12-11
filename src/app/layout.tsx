@@ -64,6 +64,15 @@ export const viewport: Viewport = {
 // Applies the saved (or system) theme before first paint to avoid a flash.
 const themeScript = `(function(){try{var s=localStorage.getItem('theme');var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;if(!s){window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){if(localStorage.getItem('theme'))return;var n=e.matches?'dark':'light';r.setAttribute('data-theme',n);r.style.colorScheme=n;});}}catch(e){}})();`;
 
+// Show the computer on a fresh visit, leaving section links and return visits alone.
+const introScript = `
+  (function () {
+    if (location.pathname !== '/' || location.hash) return;
+    try { if (sessionStorage.getItem('portfolio-entered')) return; } catch {}
+    document.documentElement.setAttribute('data-intro', '');
+  })();
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -73,6 +82,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body className={`${spaceGrotesk.variable} ${spaceMono.variable}`}>
         <div id="top" />

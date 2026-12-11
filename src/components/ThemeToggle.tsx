@@ -27,7 +27,7 @@ function setTheme(theme: Theme) {
     }
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className }: { className?: string }) {
     const theme = useSyncExternalStore(subscribe, getTheme, () => null);
     const isDark = theme === 'dark';
 
@@ -61,10 +61,10 @@ export default function ThemeToggle() {
             role="switch"
             aria-checked={theme === null ? undefined : isDark}
             aria-label="Dark mode"
-            className={styles.toggle}
+            className={className ?? styles.toggle}
             onClick={toggle}
         >
-            <span className={styles.knob} aria-hidden="true">
+            <span className={className ? undefined : styles.knob} aria-hidden="true">
                 <svg className={styles.sun} viewBox="0 0 24 24" width="14" height="14">
                     <circle cx="12" cy="12" r="5" fill="currentColor" />
                     <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
