@@ -97,6 +97,18 @@
   margin-top: 4px;
 }
 
+.arrow {
+  height: 1em;
+}
+
+.ctas a:hover .arrow {
+  animation: nudge .65s steps(3) infinite alternate;
+}
+
+@keyframes nudge {
+  to { transform: translateY(3px); }
+}
+
 .title:focus {
   outline: none;
 }

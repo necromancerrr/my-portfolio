@@ -18,7 +18,7 @@ Minimal neo-brutalism: thick navy borders, hard zero-blur shadows, flat fills, a
 
 ## Landing page
 
-On a first visit to `/`, the computer opens over the server-rendered homepage. Click Explore or press Enter to zoom in. Escape skips the animation. The introduction stays dismissed in the same tab until you select Replay intro. Section links and the résumé bypass it.
+On a first visit to `/`, the computer types the name while the matching keys light up. Hover over the name or tap it to replay the typing on either screen. Click Explore or press Enter to zoom in. Escape skips the animation. The introduction stays dismissed in the same tab until you select Replay intro. Section links and the résumé bypass it.
 
 The Seattle scene uses local SVGs in `public/landing/`. The monitor, keycaps, sound switch and transition live in `src/components/landing/`. Sound starts off. The theme switch uses the same setting as the main navigation, and reduced motion skips the zoom.
 

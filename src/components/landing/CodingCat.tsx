@@ -1,0 +1,32 @@
+import styles from './Landing.module.css';
+
+// The same sprite sits on the big CRT and the little Replay monitor.
+export default function CodingCat() {
+  return (
+    <svg aria-hidden="true" className={styles.cat} viewBox="0 0 60 44" shapeRendering="crispEdges">
+      <g className={styles.tail}>
+        <path fill="#061c31" d="M16 43H8V41H4V38H2V33H1V26H3V23H9V25H11V32H13V34H16Z" />
+        <path fill="#f39138" d="M15 41H9V39H6V36H4V32H3V26H5V25H8V27H9V33H11V36H15Z" />
+        <path fill="#ffe9bb" d="M3 26H5V25H8V27H9V30H3Z" />
+        <path fill="#be552a" d="M4 32H9V34H4ZM7 37H11V39H7Z" />
+      </g>
+      <g className={styles.head}>
+        <path fill="#061c31" d="M12 23V8H13V1H20V3H23V5H26V7H34V5H37V3H40V1H47V8H48V23H46V28H42V31H18V28H14V23Z" />
+        <path fill="#ffae49" d="M14 22V9H15V3H19V5H22V7H25V9H35V7H38V5H41V3H45V9H46V22H44V26H41V28H19V26H16V22Z" />
+        <path fill="#ffcd78" d="M15 3H19V5H17V9H16V17H14V9H15ZM25 9H35V11H25Z" />
+        <path fill="#f47860" d="M17 7H19V9H21V11H17ZM39 9H41V7H43V11H39Z" />
+        <path fill="#da662a" d="M24 9H27V13H24ZM29 9H31V15H29ZM33 9H36V13H33ZM14 15H18V17H14ZM42 15H46V17H42Z" />
+        <path fill="#fff1ce" d="M17 24H22V22H26V20H34V22H38V24H43V27H40V29H20V27H17Z" />
+        <path className={styles.eyes} fill="#132237" d="M21 17H24V22H21ZM36 17H39V22H36Z" />
+        <path fill="#f57557" d="M17 22H21V24H17ZM39 22H43V24H39Z" />
+        <path fill="#4c2932" d="M28 20H32V22H31V23H29V22H28ZM26 23H29V25H26ZM31 23H34V25H31Z" />
+        <path fill="#fff0ca" d="M8 19H14V20H8ZM9 24H15V25H9ZM46 19H52V20H46ZM45 24H51V25H45Z" />
+      </g>
+      <path fill="#051b2e" d="M14 26H46V28H48V39H51V43H48V44H12V43H9V39H12V28H14Z" />
+      <path fill="#5196c6" d="M14 28H46V40H14Z" />
+      <path fill="#9bdbef" d="M14 28H45V30H43V38H16V39H14ZM11 40H49V42H11Z" />
+      <path fill="#e3f8ff" d="M15 28H45V29H15ZM12 40H24V41H12Z" />
+      <path fill="#123954" d="M24 31H26V33H24V35H26V37H24V36H22V35H21V33H22V32H24ZM34 31H36V32H38V33H39V35H38V36H36V37H34V35H36V33H34ZM30 30H32V33H31V35H30V38H28V35H29V33H30Z" />
+    </svg>
+  );
+}

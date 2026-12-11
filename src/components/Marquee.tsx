@@ -8,7 +8,7 @@ export default function Marquee({ items }: { items: string[] }) {
             {[...items, ...items].map((item, i) => (
                 <span className={styles.item} key={`${key}-${i}`}>
                     {item}
-                    <span className={styles.sep}>✦</span>
+                    <span className={styles.sep} />
                 </span>
             ))}
         </div>

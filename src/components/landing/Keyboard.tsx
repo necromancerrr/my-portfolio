@@ -26,6 +26,23 @@ type Props = {
   onSkip: () => void;
 };
 
+// Both real keystrokes and the typing animation use the same keycaps.
+export function pressKey(dialog: HTMLDialogElement, value: string) {
+  const label = keys[value] ?? (value.length === 1 ? value.toUpperCase() : value);
+  const key = dialog.querySelector<HTMLElement>(`[data-key="${CSS.escape(label)}"]`);
+  if (!key) return false;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    key.animate(
+      [
+        { transform: 'translateY(25%)', background: 'var(--sun)' },
+        { transform: 'translateY(0)' },
+      ],
+      { duration: 185, easing: 'steps(3)' },
+    );
+  }
+  return true;
+}
+
 // The keycaps are an illustration. Enter duplicates the main Explore action.
 export default function Keyboard({ onEnter, onPress, onSkip }: Props) {
   const board = useRef<HTMLDivElement>(null);
@@ -35,16 +52,7 @@ export default function Keyboard({ onEnter, onPress, onSkip }: Props) {
     const dialog = el.closest('dialog')!;
     const press = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
-      const label = keys[event.key] ?? (event.key.length === 1 ? event.key.toUpperCase() : event.key);
-      const key = el.querySelector<HTMLElement>(`[data-key="${CSS.escape(label)}"]`);
-      if (!key) return;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        key.animate(
-          [{ transform: 'translateY(25%)' }, { transform: 'translateY(0)' }],
-          { duration: 170, easing: 'steps(3)' },
-        );
-      }
-      if (label !== 'Enter') onPress();
+      if (pressKey(dialog, event.key) && event.key !== 'Enter') onPress();
     };
 
     dialog.addEventListener('keydown', press);

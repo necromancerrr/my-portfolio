@@ -115,27 +115,85 @@
 
 .mascot {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 3cqw;
-  margin-bottom: 1.1cqw;
+  align-items: center;
+  gap: 2.6cqw;
+  margin-bottom: 1.55cqw;
 }
 
-.star {
-  position: relative;
+.cat {
+  width: 18.5cqw;
   display: block;
-  width: 12.6cqw;
-  aspect-ratio: 36 / 35;
-  animation: float 2.4s steps(6) infinite;
+  overflow: visible;
 }
 
-.star path:last-child {
+.head,
+.eyes,
+.tail {
   transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 4.6s steps(1) infinite;
 }
 
-.mascot i,
+.head {
+  animation: nod 3.8s steps(3) infinite;
+}
+
+.eyes {
+  transform-origin: center;
+  animation: blink 4.2s steps(1) infinite;
+}
+
+.tail {
+  transform-origin: right bottom;
+  animation: swish 2s steps(6) infinite;
+}
+
+.code {
+  width: 11.5cqw;
+  display: grid;
+  gap: 1.05cqw;
+  align-content: center;
+  opacity: .82;
+}
+
+.code:first-child {
+  justify-items: end;
+}
+
+.code i {
+  height: .62cqw;
+  width: 72%;
+  background: linear-gradient(90deg, #65dfce 56%, transparent 56% 66%, #80bcff 66%);
+  animation: write 3.2s steps(5) infinite;
+}
+
+.code i:nth-child(2) {
+  width: 100%;
+  background: linear-gradient(90deg, #ffb955 20%, transparent 20% 28%, #ff8b83 28% 58%, transparent 58% 66%, #b298ec 66%);
+  animation-delay: -.6s;
+}
+
+.code i:last-child {
+  width: 56%;
+  animation-delay: -1.5s;
+}
+
+.code:last-child { transform: scaleX(-1); }
+.code:last-child i { animation-direction: reverse; }
+
+@keyframes write {
+  0%, 68%, 100% { clip-path: inset(0); }
+  82% { clip-path: inset(0 60% 0 0); }
+}
+
+@keyframes nod {
+  0%, 40%, 70%, 100% { transform: none; }
+  55% { transform: translateY(6%); }
+}
+
+@keyframes swish {
+  50% { transform: rotate(-14deg); }
+}
+
 .glints i {
   display: block;
   width: 2.25cqw;
@@ -145,19 +203,10 @@
   animation: glint 2s steps(3) infinite;
 }
 
-.mascot i:first-child {
-  margin-bottom: -3cqw;
-}
-
-.mascot i:last-child {
-  margin-top: -4cqw;
-  animation-delay: -1s;
-}
-
 .display h2 {
   outline: none;
   font-weight: 400;
-  font-size: 13.4cqw;
+  font-size: 13cqw;
   line-height: .95;
   letter-spacing: -.005em;
   white-space: nowrap;
@@ -174,7 +223,7 @@
 
 .explore {
   --rim: .48cqw;
-  margin: 4.1cqw 0 1cqw;
+  margin: 3.6cqw 0 1cqw;
   padding: 0 4.1cqw;
   height: 8.6cqw;
   display: inline-flex;
@@ -364,7 +413,7 @@
   z-index: 2;
   top: 50%;
   right: max(36px, calc((100vw - var(--container)) / 2 + 52px));
-  transform: translateY(-40%) rotate(4deg);
+  transform: translateY(-40%) rotate(3deg);
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -379,14 +428,14 @@
 .mini {
   display: grid;
   place-items: center;
-  width: clamp(150px, 17vw, 212px);
+  width: clamp(166px, 19vw, 240px);
   aspect-ratio: 180 / 156;
   background: url(/landing/computer.svg) center / contain no-repeat;
   container-type: inline-size;
 }
 
-.mini .star {
-  width: 38cqw;
+.mini .cat {
+  width: 52cqw;
   margin-bottom: 18cqw;
 }
 
@@ -405,7 +454,9 @@
     top: auto;
     right: auto;
     align-self: flex-start;
-    margin: 10px 0 0 24px;
+    grid-auto-flow: column;
+    gap: 8px;
+    margin: 14px 0 0 24px;
     color: var(--muted);
     transform: none;
     min-height: 42px;
@@ -417,7 +468,14 @@
   }
 
   .mini {
-    display: none;
+    width: 38px;
+    aspect-ratio: auto;
+    background: none;
+  }
+
+  .mini .cat {
+    width: 100%;
+    margin: 0;
   }
 }
 
@@ -553,10 +611,10 @@
   .machine { height: calc(228 * var(--u)); }
   .monitor { height: 77%; }
   .keyboard { height: 18%; }
-  .display h2 { font-size: 13.6cqw; }
+  .display h2 { font-size: 13.1cqw; }
   .display p { font-size: 3.7cqw; }
   .mascot { margin-bottom: 1.8cqw; }
-  .star { width: 14cqw; }
+  .cat { width: 20cqw; }
   .explore { height: max(11cqw, 44px); font-size: 5cqw; padding-inline: 5.2cqw; }
   .clouds i { width: 46%; }
   .clouds i:nth-child(1) { left: -16%; top: 22%; }
@@ -605,7 +663,7 @@
   .explore { min-height: 36px; font-size: 16px; margin-top: 2.75cqw; }
   .display p { font-size: 12px; }
   .mascot { margin-bottom: 0; }
-  .star { width: 9cqw; }
+  .cat { width: 13cqw; }
   .clouds i:nth-child(2) { display: none; }
   .clouds i:nth-child(3) { top: 27%; }
   .corners { inset: 14px 18px auto; }
@@ -614,7 +672,6 @@
 
 @keyframes drift { to { transform: translateX(20%); } }
 @keyframes glint { 50% { transform: scale(.5); opacity: .65; } }
-@keyframes float { 50% { transform: translateY(-7%); } }
 @keyframes blink { 93%, 97% { transform: scaleY(1); } 94% { transform: scaleY(.2); } }
 @keyframes pulse { 50% { opacity: .35; } }
 @keyframes steam {

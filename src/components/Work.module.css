@@ -93,45 +93,6 @@
   transform: none;
 }
 
-/* Code sample (for projects without a screenshot) */
-.code {
-  flex: 1;
-  margin: 0;
-  padding: 24px 20px;
-  overflow-x: auto;
-  font-size: 13.5px;
-  line-height: 1.85;
-  color: #eef6fb;
-  background: var(--code-bg);
-}
-
-.codeLine {
-  display: block;
-  white-space: pre;
-}
-
-.lineNo {
-  display: inline-block;
-  width: 2ch;
-  margin-right: 18px;
-  text-align: right;
-  color: #5d7e93;
-  user-select: none;
-}
-
-.tokKeyword {
-  color: var(--sun);
-}
-
-.tokString {
-  color: var(--sky);
-}
-
-.tokComment {
-  color: #8fb0c4;
-  font-style: italic;
-}
-
 .body {
   display: flex;
   flex-direction: column;

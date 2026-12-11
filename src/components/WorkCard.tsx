@@ -8,31 +8,6 @@ import styles from './Work.module.css';
 
 const accentClass = { sky: 'fill-sky', sun: 'fill-sun', teal: 'fill-teal' } as const;
 
-// Highlight strings and comments in the code sample using the palette.
-function CodeLine({ line }: { line: string }) {
-    if (line.trim().startsWith('//')) return <span className={styles.tokComment}>{line}</span>;
-    const parts = line.split(/('[^']*')/g);
-    return (
-        <>
-            {parts.map((part, i) =>
-                part.startsWith("'") ? (
-                    <span key={i} className={styles.tokString}>{part}</span>
-                ) : (
-                    <span key={i}>
-                        {part.split(/\b(var|require)\b/g).map((p, j) =>
-                            p === 'var' || p === 'require' ? (
-                                <span key={j} className={styles.tokKeyword}>{p}</span>
-                            ) : (
-                                p
-                            ),
-                        )}
-                    </span>
-                ),
-            )}
-        </>
-    );
-}
-
 export default function WorkCard({ project, index }: { project: FeaturedProject; index: number }) {
     // Cards alternate media sides. A video card widens to full width while it plays.
     const className = `nb-card nb-card--lift ${styles.card} ${index % 2 === 1 ? styles.flip : ''}`;
@@ -52,7 +27,7 @@ export default function WorkCard({ project, index }: { project: FeaturedProject;
 
                 {project.video ? (
                     <DemoVideo video={project.video} />
-                ) : project.image ? (
+                ) : project.image && (
                     <div className={`${styles.shot} ${project.image.contain ? styles.contain : ''}`}>
                         <Image
                             src={project.image.src}
@@ -62,18 +37,6 @@ export default function WorkCard({ project, index }: { project: FeaturedProject;
                             sizes="(max-width: 900px) 100vw, 640px"
                         />
                     </div>
-                ) : (
-                    <pre className={`mono ${styles.code}`}>
-                        <code>
-                            {project.code?.map((line, i) => (
-                                <span className={styles.codeLine} key={i}>
-                                    <span className={styles.lineNo} aria-hidden="true">{i + 1}</span>
-                                    <CodeLine line={line} />
-                                    {'\n'}
-                                </span>
-                            ))}
-                        </code>
-                    </pre>
                 )}
             </div>
 

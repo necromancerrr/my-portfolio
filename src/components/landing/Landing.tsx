@@ -4,7 +4,8 @@ import { Jersey_10 } from 'next/font/google';
 import { useLayoutEffect, useRef } from 'react';
 import { site } from '@/lib/site';
 import ThemeToggle from '../ThemeToggle';
-import Star from '../Star';
+import CodingCat from './CodingCat';
+import TypedName from './TypedName';
 import Keyboard from './Keyboard';
 import Scene from './Scene';
 import useSound from './useSound';
@@ -118,9 +119,13 @@ export default function Landing() {
               <div className={styles.screen} ref={screen}>
                 <div className={styles.display}>
                   <div className={styles.mascot} aria-hidden="true">
-                    <i /><Star className={styles.star} /><i />
+                    <span className={styles.code}><i /><i /><i /></span>
+                    <CodingCat />
+                    <span className={styles.code}><i /><i /><i /></span>
                   </div>
-                  <h2 tabIndex={-1} id="landing-title" className={pixel.className}>{site.name}</h2>
+                  <h2 tabIndex={-1} id="landing-title" className={pixel.className}>
+                    <TypedName name={site.name} onType={sound.click} />
+                  </h2>
                   <p id="landing-role" className="mono">Software Engineer</p>
                   <button type="button" className={styles.explore} onClick={enter} aria-keyshortcuts="Enter">
                     Explore
@@ -161,7 +166,7 @@ export default function Landing() {
       </dialog>
 
       <button type="button" className={styles.replay} onClick={replay}>
-        <span className={styles.mini} aria-hidden="true"><Star className={styles.star} /></span>
+        <span className={styles.mini} aria-hidden="true"><CodingCat /></span>
         <span className="mono">↻ Replay intro</span>
       </button>
     </>
