@@ -18,7 +18,9 @@ Minimal neo-brutalism: thick navy borders, hard zero-blur shadows, flat fills, a
 
 ## Landing page
 
-On a first visit to `/`, the computer types the name while the matching keys light up. Hover over the name or tap it to replay the typing on either screen. Click Explore or press Enter to zoom in. Escape skips the animation. The introduction stays dismissed in the same tab until you select Replay intro. Section links and the résumé bypass it.
+On a first visit to `/`, the computer types the name while the matching keys light up. Hover over the name or tap it to replay the typing on either screen. Click Explore or press Enter on an empty prompt to zoom in. The introduction stays dismissed in the same tab until you select the Seattle postcard or Replay intro. Section links and the résumé bypass it.
+
+Type on the illustrated keys or your own keyboard. Enter `help` to see the destinations or type `work`, `experience`, `about`, `contact`, `resume`, or `home` and press Enter. The up and down arrows cycle through pages. The illustrated Tab key completes a partial command. Escape clears the prompt or menu first, then skips the intro. Commands are matched locally against this list.
 
 The Seattle scene uses local SVGs in `public/landing/`. The monitor, keycaps, sound switch and transition live in `src/components/landing/`. Sound starts off. The theme switch uses the same setting as the main navigation, and reduced motion skips the zoom.
 

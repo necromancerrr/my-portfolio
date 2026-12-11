@@ -13,9 +13,11 @@ interface SectionHeaderProps {
 export default function SectionHeader({ index, label, title, sub, id }: SectionHeaderProps) {
     return (
         <Reveal className={styles.head}>
-            <span className="nb-tag">
-                {String(index).padStart(2, '0')} / {label}
-            </span>
+            <div className={styles.kicker}>
+                <span className="nb-tag">
+                    {String(index).padStart(2, '0')} / {label}
+                </span>
+            </div>
             <h2 id={id} className={styles.title}>{title}</h2>
             {sub && <p className={styles.sub}>{sub}</p>}
         </Reveal>

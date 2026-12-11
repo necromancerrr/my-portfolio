@@ -1,7 +1,8 @@
 'use client';
 
 import { Jersey_10 } from 'next/font/google';
-import { useLayoutEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { site } from '@/lib/site';
 import ThemeToggle from '../ThemeToggle';
 import CodingCat from './CodingCat';
@@ -9,6 +10,8 @@ import TypedName from './TypedName';
 import Keyboard from './Keyboard';
 import Scene from './Scene';
 import useSound from './useSound';
+import usePrompt, { pages, type Destination } from './usePrompt';
+import Postcard from './Postcard';
 import styles from './Landing.module.css';
 
 const pixel = Jersey_10({ subsets: ['latin'], weight: '400', display: 'swap' });
@@ -30,7 +33,10 @@ export default function Landing() {
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const firstVisit = useRef<boolean | null>(null);
+  const [replayCount, setReplayCount] = useState(0);
   const sound = useSound();
+  const router = useRouter();
+  const prompt = usePrompt(enter, finish, sound.click);
 
   useLayoutEffect(() => {
     const el = dialog.current!;
@@ -51,11 +57,13 @@ export default function Landing() {
   }, []);
 
   function replay() {
+    prompt.clear();
+    setReplayCount(count => count + 1);
     window.scrollTo({ top: 0, behavior: 'instant' });
     openComputer(dialog.current!);
   }
 
-  function finish() {
+  function finish(to: Destination = 'home') {
     const el = dialog.current;
     if (!el?.open) return;
     firstVisit.current = false;
@@ -63,16 +71,32 @@ export default function Landing() {
     try {
       sessionStorage.setItem('portfolio-entered', '1');
     } catch { /* Storage may be blocked. */ }
-    document.getElementById('intro-title')?.focus({ preventScroll: true });
+    if (to === 'resume') {
+      router.push('/resume');
+    } else if (to === 'home') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.getElementById('intro-title')?.focus({ preventScroll: true });
+    } else {
+      const section = document.getElementById(to);
+      window.history.pushState(null, '', '#' + to);
+      section?.scrollIntoView({ behavior: 'instant' });
+      section?.focus({ preventScroll: true });
+    }
   }
 
-  function enter() {
+  function enter(to: Destination) {
     const el = dialog.current!;
     if (el.dataset.launch || !el.open) return;
+    prompt.input.current?.blur();
     sound.chime();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) {
-      finish();
+      finish(to);
       return;
+    }
+
+    // Position the destination before the screen opens so there is no second jump.
+    if (to !== 'home' && to !== 'resume') {
+      document.getElementById(to)?.scrollIntoView({ behavior: 'instant' });
     }
 
     // Aim the camera through the actual glass, including in portrait and landscape.
@@ -93,7 +117,7 @@ export default function Landing() {
       { clipPath: aperture(4, 49.7), offset: 0.64, easing: 'cubic-bezier(.65,0,.2,1)' },
       { clipPath: aperture(-1, -1) },
     ], { duration: 1120, fill: 'both' });
-    wipe.onfinish = finish;
+    wipe.onfinish = () => finish(to);
   }
 
   return (
@@ -103,13 +127,12 @@ export default function Landing() {
         className={styles.landing}
         aria-labelledby="landing-title"
         aria-describedby="landing-role"
-        onCancel={(event) => { event.preventDefault(); finish(); }}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' && !(event.target instanceof HTMLButtonElement)) {
-            event.preventDefault();
-            enter();
-          }
+        onCancel={(event) => {
+          event.preventDefault();
+          if (event.currentTarget.dataset.launch) finish();
+          else prompt.escape();
         }}
+        onKeyDown={prompt.hardware}
       >
         <div className={styles.world}>
           <Scene />
@@ -118,25 +141,55 @@ export default function Landing() {
               <div className={styles.light} aria-hidden="true" />
               <div className={styles.screen} ref={screen}>
                 <div className={styles.display}>
-                  <div className={styles.mascot} aria-hidden="true">
-                    <span className={styles.code}><i /><i /><i /></span>
-                    <CodingCat />
-                    <span className={styles.code}><i /><i /><i /></span>
+                  <div className={styles.identity} data-menu={prompt.menu ? '' : undefined}>
+                    <div className={styles.mascot} aria-hidden="true">
+                      <span className={styles.code}><i /><i /><i /></span>
+                      <CodingCat />
+                      <span className={styles.code}><i /><i /><i /></span>
+                    </div>
+                    <h2 tabIndex={-1} id="landing-title" className={pixel.className}>
+                      <TypedName name={site.name} onType={sound.click} />
+                    </h2>
+                    <p id="landing-role" className="mono">Software Engineer</p>
                   </div>
-                  <h2 tabIndex={-1} id="landing-title" className={pixel.className}>
-                    <TypedName name={site.name} onType={sound.click} />
-                  </h2>
-                  <p id="landing-role" className="mono">Software Engineer</p>
-                  <button type="button" className={styles.explore} onClick={enter} aria-keyshortcuts="Enter">
-                    Explore
-                    <svg viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
-                      <path d="M7 0h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H7v-2h2v-2h2V9H0V5h11V4H9V2H7z" />
-                    </svg>
-                  </button>
+                  {prompt.menu && (
+                    <div className={styles.choices}>
+                      <strong className="mono" role="status">{prompt.menu}</strong>
+                      <div>
+                        {pages.map(page => (
+                          <button key={page} type="button" onClick={() => enter(page)}>{page}</button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div className={styles.console}>
+                    <label className={styles.prompt}>
+                      <span aria-hidden="true">&gt;</span>
+                      <input
+                        ref={prompt.input}
+                        type="text"
+                        maxLength={64}
+                        aria-label="Portfolio command"
+                        placeholder="Type help"
+                        onInput={prompt.update}
+                        autoComplete="off"
+                        autoCorrect="off"
+                        autoCapitalize="off"
+                        spellCheck={false}
+                        enterKeyHint="go"
+                      />
+                    </label>
+                    <button type="button" className={styles.explore} onClick={() => prompt.submit()} aria-keyshortcuts="Enter">
+                      {prompt.filled ? 'Run' : 'Explore'}
+                      <svg viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                        <path d="M7 0h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H7v-2h2v-2h2V9H0V5h11V4H9V2H7z" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-            <Keyboard onEnter={enter} onPress={sound.click} onSkip={finish} />
+            <Keyboard key={replayCount} onKey={prompt.virtual} />
           </div>
         </div>
         <div className={styles.corners}>
@@ -165,10 +218,7 @@ export default function Landing() {
         </div>
       </dialog>
 
-      <button type="button" className={styles.replay} onClick={replay}>
-        <span className={styles.mini} aria-hidden="true"><CodingCat /></span>
-        <span className="mono">↻ Replay intro</span>
-      </button>
+      <Postcard onReplay={replay} />
     </>
   );
 }

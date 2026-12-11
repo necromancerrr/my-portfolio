@@ -20,7 +20,7 @@ export default function Home() {
         <Intro />
         <Marquee items={marqueeItems} />
 
-        <section id="work" className="section" aria-labelledby="work-title">
+        <section tabIndex={-1} id="work" className="section" aria-labelledby="work-title">
           <div className="container">
             <SectionHeader
               index={1}
@@ -42,7 +42,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="section" aria-labelledby="experience-title">
+        <section tabIndex={-1} id="experience" className="section" aria-labelledby="experience-title">
           <div className="container">
             <SectionHeader
               index={2}
@@ -54,14 +54,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="section" aria-labelledby="about-title">
+        <section tabIndex={-1} id="about" className="section" aria-labelledby="about-title">
           <div className="container">
             <SectionHeader index={3} label="About" id="about-title" title="A bit about me" />
             <About />
           </div>
         </section>
 
-        <section id="contact" className="section" aria-labelledby="contact-title" style={{ paddingBottom: 0 }}>
+        <section tabIndex={-1} id="contact" className="section" aria-labelledby="contact-title" style={{ paddingBottom: 0 }}>
           <div className="container">
             <Contact />
           </div>
