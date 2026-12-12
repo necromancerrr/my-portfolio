@@ -27,7 +27,6 @@ export default function Home() {
               label="Work"
               id="work-title"
               title="Selected work"
-              sub="A campus app, a phone-controlled sports game, a career explorer I built at Google, and more."
             />
             <div className={workStyles.list}>
               {featuredProjects.map((project, i) => (

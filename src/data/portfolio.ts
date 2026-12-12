@@ -76,9 +76,9 @@ export interface SkillGroup {
 export const featuredProjects: FeaturedProject[] = [
   {
     name: 'LoopIn',
-    tagline: 'The first super app for students: events, study rooms, campus news and a marketplace in one place.',
+    tagline: 'One campus app for events, study sessions, news, and a student marketplace.',
     description:
-      'A verified, campus-only app for everything between classes. Discover and RSVP to events, study with classmates, follow campus news, and buy and sell with other students. Live on the App Store and piloting at the University of Washington.',
+      'I built LoopIn around verified campus communities. Students sign in with a school email to find events, study with classmates, and buy or sell on campus. The app is live on iOS and piloting at the University of Washington.',
     role: 'Founder & Developer',
     date: 'Jun 2025 – Present',
     stack: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
@@ -97,7 +97,7 @@ export const featuredProjects: FeaturedProject[] = [
     logo: '/work/wee-sports-logo.svg',
     tagline: 'Multiplayer tennis and bowling, powered by your phone.',
     description:
-      'Co-developed with my UW CSE 403 team, Wee Sports connects phone motion controllers to a shared screen through QR-code joining. Built the initial homepage, room server, and join flow, and contributed to the phone–server–TV architecture and Socket.IO integration between the lobby and both games. Refined input handling to prevent motion events from piling up during connection slowdowns.',
+      'I built the first homepage, room server, and QR join flow. I helped design how a swing travels from a phone to the TV, connected the lobby to both games over Socket.IO with my team, and kept inputs from piling up on slow connections.',
     role: 'Software Engineer · UW CSE 403 Team Project',
     date: 'Autumn 2026',
     stack: ['TypeScript', 'React', 'Node.js', 'Socket.IO'],
@@ -126,7 +126,7 @@ export const featuredProjects: FeaturedProject[] = [
     name: 'Beyond the Degree',
     tagline: 'See how AI is reshaping 200+ college majors, then ask an advisor what it means for you.',
     description:
-      'Built at Google during the Break Through Tech Sprinternship. I built the frontend: a two-level D3 treemap of 204 majors, sized by graduate count and colored by AI-exposure score, with search and click-through to a grounded Gemini advisor. Exposure scores are precomputed into a static JSON bundle so the map renders without a backend round-trip, and our team took the advisor’s time-to-first-token from 8.2s to 1.0s.',
+      'I built a searchable D3 map of 204 majors. Each tile shows the number of graduates by size and AI exposure by color. I precomputed the scores so the map loads without a server request. Our team cut the Gemini advisor’s time to first token from 8.2 to 1.0 seconds.',
     role: 'SWE Intern · Google × Break Through Tech',
     date: 'Jul – Aug 2026',
     stack: ['React', 'TypeScript', 'D3', 'Python', 'Vite', 'Gemini', 'Cloud Run'],

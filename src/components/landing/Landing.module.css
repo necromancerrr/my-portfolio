@@ -764,9 +764,9 @@
   background: #fff9e7;
   color: var(--edge);
   border: var(--bw) solid var(--edge);
-  box-shadow: 6px 7px 0 var(--shadow);
-  border-radius: var(--r-card);
-  transform: rotate(3deg);
+  box-shadow: 5px 6px 0 var(--shadow);
+  border-radius: 10px;
+  transform: rotate(2.4deg);
   transition: transform .26s var(--ease);
 }
 
@@ -827,7 +827,22 @@
 }
 
 .caption svg { width: 1em; }
-.caption span { margin-left: auto; font-weight: 400; }
+.caption span {
+  display: flex;
+  align-items: center;
+  gap: .58em;
+  margin-left: auto;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.caption span:not(:empty)::before {
+  content: '';
+  width: .6em;
+  height: .6em;
+  border-radius: 50%;
+  background: #44bc82;
+  border: 1px solid var(--edge);
+}
 
 .replay {
   display: flex;
@@ -835,8 +850,9 @@
   justify-content: center;
   gap: 7px;
   min-height: 44px;
-  margin: 14px auto 0;
-  font-size: 14px;
+  margin: 12px auto 0;
+  font-size: 13px;
+  color: var(--muted);
   line-height: 1;
   font-weight: 700;
   border: 0;
@@ -845,9 +861,9 @@
 }
 
 .replay::before { content: ''; position: absolute; inset: 0; z-index: 1; }
-.replay span { font-size: 1.5em; transition: transform .25s; }
-.replay:hover span { transform: rotate(-50deg); }
-.replay:hover { text-decoration: underline; text-underline-offset: 4px; }
+.replay svg { width: 16px; transition: transform .25s; }
+.replay:hover svg { transform: rotate(-50deg); }
+.replay:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .postcard:has(.replay:is(:hover, :focus-visible)) .photo { transform: translateY(-4px) rotate(-1deg); }
 
 @media (max-width: 720px) {

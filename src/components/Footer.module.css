@@ -1,5 +1,5 @@
 .footer {
-  margin-top: 120px;
+  margin-top: 84px;
   color: var(--on-dark);
   background: var(--navy);
   border-top: var(--bw) solid var(--line);
@@ -30,6 +30,8 @@
 
 @media (max-width: 720px) {
   .footer {
-    margin-top: 80px;
+    margin-top: 56px;
   }
+  .inner { gap: 8px 12px; padding-block: 22px; font-size: 12px; }
+  .inner span:nth-child(2) { order: 3; flex-basis: 100%; }
 }
