@@ -6,11 +6,10 @@ interface SectionHeaderProps {
     index: number;
     label: string;
     title: ReactNode;
-    sub?: ReactNode;
     id?: string;
 }
 
-export default function SectionHeader({ index, label, title, sub, id }: SectionHeaderProps) {
+export default function SectionHeader({ index, label, title, id }: SectionHeaderProps) {
     return (
         <Reveal className={styles.head}>
             <div className={styles.kicker}>
@@ -19,7 +18,6 @@ export default function SectionHeader({ index, label, title, sub, id }: SectionH
                 </span>
             </div>
             <h2 id={id} className={styles.title}>{title}</h2>
-            {sub && <p className={styles.sub}>{sub}</p>}
         </Reveal>
     );
 }

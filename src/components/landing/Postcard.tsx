@@ -43,7 +43,10 @@ export default function Postcard({ onReplay }: { onReplay: () => void }) {
         </div>
       </div>
       <button type="button" className={`mono ${styles.replay}`} onClick={onReplay}>
-        <span aria-hidden="true">↻</span> Replay intro
+        <svg aria-hidden="true" viewBox="0 0 18 18" fill="currentColor">
+          <path d="M7 1h6v2h2v2h2v8h-2v2h-2v2H5v-2H3v-2H1v-2h3v1h2v2h6v-2h2V6h-2V4H7v2h2v3H1V1h3v3h1V3h2z" />
+        </svg>
+        Replay intro
       </button>
     </div>
   );

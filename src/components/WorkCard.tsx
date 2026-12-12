@@ -43,7 +43,8 @@ export default function WorkCard({ project, index }: { project: FeaturedProject;
             <div className={styles.body}>
                 <div className={styles.lead}>
                     <p className={`mono ${styles.meta}`}>
-                        {project.role} <span aria-hidden="true">·</span> {project.date}
+                        <span>{project.role}</span>
+                        <span>{project.date}</span>
                     </p>
                     <h3 className={styles.name}>
                         {project.logo && (

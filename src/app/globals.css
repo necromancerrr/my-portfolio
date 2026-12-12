@@ -1,6 +1,6 @@
 /* ==========================================================================
    Design system: minimal neo-brutalism
-   Thick borders, hard zero-blur shadows, flat fills. No gradients, no blur.
+   Navy outlines, flat controls and hard shadows frame the pixel illustrations.
    ========================================================================== */
 
 :root {
@@ -17,24 +17,26 @@
   --ink: var(--navy);
   --muted: #4b6477;
   --line: var(--navy); /* borders */
-  --shadow: var(--navy); /* hard shadows */
-  --grid: rgba(2, 48, 71, 0.07);
+  --shadow: var(--navy);
+  --hairline: #c5d6df;
+  --grid: rgba(2, 48, 71, 0.062);
+  --chip: #edf6fa;
   --code-bg: var(--navy);
   --on-dark: #eef6fb;
 
   /* Shape + depth */
-  --bw: 3px;
-  --r-card: 10px;
-  --r-btn: 8px;
+  --bw: 2px;
+  --r-card: 14px;
+  --r-btn: 9px;
   --r-chip: 6px;
-  --sh-card: 6px;
-  --sh-btn: 4px;
-  --sh-chip: 3px;
+  --sh-card: 4px;
+  --sh-btn: 3px;
+  --sh-chip: 2px;
   /* Multiplier animated 0 -> 1 by <Reveal stamp> so shadows "stamp" in */
   --stamp: 1;
 
   --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --container: 1120px;
+  --container: 1168px;
 
   color-scheme: light;
 }
@@ -44,8 +46,10 @@
   --surface: #023047;
   --ink: #eef6fb;
   --muted: #a9c3d3;
-  --line: #e6f4fb;
-  --shadow: #e6f4fb;
+  --line: #9bc5da;
+  --shadow: #6598b3;
+  --hairline: #365f75;
+  --chip: #103e55;
   --grid: rgba(142, 202, 230, 0.08);
   --code-bg: #01111b;
 
@@ -130,9 +134,9 @@ section[id] {
   padding: 0 24px;
 }
 
-.section {
-  padding: 104px 0;
-}
+.section { padding: 104px 0 28px; }
+.section:focus { outline: none; }
+#work { scroll-margin-top: 6px; }
 
 .mono {
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -173,12 +177,13 @@ section[id] {
   }
 
   .container {
-    padding: 0 16px;
+    padding: 0 clamp(16px, 5vw, 24px);
   }
 
   .section {
-    padding: 80px 0;
+    padding: 80px 0 16px;
   }
+  #work { scroll-margin-top: 18px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -200,8 +205,8 @@ section[id] {
 }
 
 .nb-card--lift:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: calc(var(--sh-card) + 3px) calc(var(--sh-card) + 3px) 0 var(--shadow);
+  transform: translateY(-2px);
+  box-shadow: var(--sh-card) calc(var(--sh-card) + 2px) 0 var(--shadow);
 }
 
 /* Button */
@@ -271,23 +276,14 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 11px;
+  padding: 6px 10px;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.2;
   color: var(--ink);
-  background: var(--surface);
-  border: 2px solid var(--line);
+  background: var(--chip);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-chip);
-  box-shadow: calc(var(--sh-chip) * var(--stamp)) calc(var(--sh-chip) * var(--stamp)) 0 var(--shadow);
-  transition:
-    transform 0.12s var(--ease),
-    box-shadow 0.12s var(--ease);
-}
-
-.nb-chip:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: calc(var(--sh-chip) + 1px) calc(var(--sh-chip) + 1px) 0 var(--shadow);
 }
 
 /* Solid label tag, e.g. "01 / WORK" or a date */
@@ -347,20 +343,17 @@ section[id] {
   }
 }
 
-/* "LIVE" badge with a pulsing dot */
+/* Project window status */
 .nb-live {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 2px 0;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--navy);
-  background: var(--tang);
-  border: 2px solid var(--navy);
-  border-radius: 999px;
 }
 
 .nb-live::before {
@@ -368,15 +361,8 @@ section[id] {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--navy);
-  animation: pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  50% {
-    transform: scale(0.55);
-    opacity: 0.5;
-  }
+  background: #126749;
+  box-shadow: 0 0 0 2px #ffffff80;
 }
 
 /* Highlighter sweep, toggled by <Marker> when it scrolls into view */
@@ -423,6 +409,8 @@ section[id] {
   --ink: var(--navy);
   --muted: #1f4e66;
   --surface: #ffffff;
+  --chip: #ecf7fb;
+  --hairline: #547c92;
   color: var(--navy);
 }
 

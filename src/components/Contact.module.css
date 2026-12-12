@@ -1,36 +1,74 @@
 .block {
-  --sh-card: 8px;
+  --horizon: clamp(100px, 14vw, 172px);
+  isolation: isolate;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  padding: clamp(28px, 5vw, 64px);
+  gap: 18px;
+  padding: clamp(32px, 5vw, 62px) clamp(22px, 5vw, 62px) var(--horizon);
+  background: linear-gradient(180deg, #8ecae6 2%, #ccedf7 80%, #fff5d2);
+}
+
+.block::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: var(--horizon);
+  background: url('/landing/seattle.svg') bottom / 100% 100% no-repeat;
+  border-radius: 0 0 calc(var(--r-card) - 2px) calc(var(--r-card) - 2px);
+}
+
+.block::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/landing/cloud.svg') 95% 10% / 17% auto no-repeat,
+    url('/landing/cloud.svg') 61% 73% / 12% auto no-repeat;
+}
+
+.airmail {
+  position: absolute;
+  z-index: -1;
+  top: 31%;
+  right: 5%;
+  width: 33%;
+}
+
+.letter {
+  transform-origin: 208px 60px;
+  transform: rotate(-12deg);
+  transition: transform .38s var(--ease);
+}
+
+.block:has(.emailRow :is(:hover, :focus-visible)) .letter {
+  transform: translate(12px,-9px) rotate(-5deg);
 }
 
 .title {
-  font-size: clamp(40px, 6.4vw, 76px);
-  letter-spacing: -0.045em;
-  line-height: 1;
+  font-size: clamp(36px, 5.35vw, 66px);
+  letter-spacing: -.05em;
+  line-height: 1.04;
 }
 
 .sub {
-  max-width: 44ch;
-  font-size: 18px;
-  color: var(--muted);
+  max-width: min(45ch, 60%);
+  font-size: clamp(16px, 1.65vw, 19px);
+  line-height: 1.5;
+  color: var(--navy);
 }
 
-.emailRow {
+.emailRow, .socials {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: 12px;
 }
 
-.email {
-  padding: 15px 22px;
-  font-size: clamp(16px, 2.4vw, 22px);
-}
+.emailRow { margin-top: 8px; }
+.email { font-size: 18px; height: 50px; }
 
 .copyWrap {
   position: relative;
@@ -46,18 +84,39 @@
   pointer-events: none;
 }
 
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+.socials { gap: 3px; margin-left: -10px; }
+.socials a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 42px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 700;
+  gap: 6px;
 }
 
-@media (max-width: 560px) {
-  .email {
-    font-size: 15px;
-    padding: 13px 16px;
-  }
+.socials a:last-child { padding-inline: 12px; }
+.socials a:hover { text-decoration: underline; transform: translateY(-2px); }
 
+:global([data-theme='dark']) .block {
+  background: linear-gradient(180deg, #0c1a3a, #18355d 58%, #70588a 82%, #fec089);
+  color: var(--on-dark);
+}
+
+:global([data-theme='dark']) .block::before { opacity: .22; }
+:global([data-theme='dark']) .block::after { filter: brightness(.62) hue-rotate(22deg) saturate(1.25); }
+:global([data-theme='dark']) .block :global(.nb-tag) { color: var(--navy); background: var(--on-dark); }
+:global([data-theme='dark']) .sub { color: var(--on-dark); }
+:global([data-theme='dark']) .airmail > path { stroke: var(--sky); }
+
+@media (max-width: 720px) {
+  .block { gap: 14px; }
+  .block::before { background: url('/landing/cloud.svg') 95% 6% / 26% auto no-repeat; }
+  .airmail { width: 29%; top: auto; bottom: 84px; right: 3%; }
+  .title { max-width: 12ch; font-size: clamp(34px, 9vw, 48px); }
+  .sub { max-width: 36ch; }
+  .email { font-size: 15px; padding: 13px 16px; }
   .copied {
     left: auto;
     right: 0;
@@ -65,4 +124,10 @@
     bottom: calc(100% + 10px);
     margin-top: 0;
   }
+}
+
+@media (max-width: 389px) {
+  .emailRow { gap: 10px; }
+  .email { font-size: 14px; padding-inline: 10px; }
+  .airmail { bottom: 83px; right: 1%; }
 }

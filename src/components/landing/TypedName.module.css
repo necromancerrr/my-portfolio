@@ -14,6 +14,18 @@
   display: inline-block;
 }
 
+/* The homepage's pixel stop follows the last typed character. */
+h1 .letter:last-child::before {
+  position: absolute;
+  content: '';
+  left: calc(100% + .085em);
+  bottom: 16%;
+  width: .13em;
+  height: .13em;
+  background: var(--sun);
+  box-shadow: .035em .035em var(--ink);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* The same sequence runs on dialog open, replay, or a pointer crossing the name. */
   dialog[open] .letter,
@@ -28,7 +40,7 @@
   }
 
   dialog[open] .letter::after,
-  .repeat .letter::after {
+  .repeat .letter:not(:last-child)::after {
     content: '';
     position: absolute;
     left: calc(100% + .04em);

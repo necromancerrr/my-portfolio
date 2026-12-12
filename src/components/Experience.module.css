@@ -16,6 +16,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
+  border-right: 1px solid var(--hairline);
+  padding-right: 20px;
 }
 
 .company {
@@ -75,9 +77,7 @@
   margin-top: 22px;
 }
 
-.leadership {
-  margin-top: 72px;
-}
+.leadership { margin-top: 56px; }
 
 .subTitle {
   margin-bottom: 20px;
@@ -96,9 +96,7 @@
   padding: 20px 24px;
 }
 
-.row + .row {
-  border-top: 2px solid var(--line);
-}
+.row + .row { border-top: 1px solid var(--hairline); }
 
 .rowRole {
   font-weight: 700;
@@ -122,6 +120,13 @@
 }
 
 @media (max-width: 900px) {
+  .side {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    padding: 0 0 18px;
+    gap: 8px;
+  }
+
   .job {
     grid-template-columns: 1fr;
     gap: 20px;
